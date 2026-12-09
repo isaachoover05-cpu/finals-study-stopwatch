@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finals Lab — Study Telemetry</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <canvas id="fx"></canvas>
+  <div id="flash"></div>
+
+  <header class="top">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" class="ring-a" />
+        <circle cx="32" cy="32" r="20" class="ring-b" />
+        <circle cx="32" cy="32" r="9" class="core" />
+        <g class="spokes">
+          <line x1="32" y1="4" x2="32" y2="12" /><line x1="32" y1="52" x2="32" y2="60" />
+          <line x1="4" y1="32" x2="12" y2="32" /><line x1="52" y1="32" x2="60" y2="32" />
+          <line x1="12" y1="12" x2="18" y2="18" /><line x1="46" y1="46" x2="52" y2="52" />
+          <line x1="52" y1="12" x2="46" y2="18" /><line x1="12" y1="52" x2="18" y2="46" />
+        </g>
+      </svg>
+      <div>
+        <h1>FINALS<span>LAB</span></h1>
+        <p class="sub">STUDY TELEMETRY // FALL '26 // <span id="clock">--:--:--</span></p>
+      </div>
+    </div>
+
+    <div class="readouts">
+      <div class="readout">
+        <label>TOTAL ENERGY</label>
+        <div id="grand-total" class="mono big">00:00:00</div>
+      </div>
+      <div class="readout">
+        <label>TODAY</label>
+        <div id="grand-today" class="mono">00:00:00</div>
+      </div>
+      <div class="readout">
+        <label>ACTIVE CIRCUITS</label>
+        <div id="active-count" class="mono">0 / 3</div>
+      </div>
+      <button id="sound-btn" class="icon-btn" title="Toggle sound (M)">🔊</button>
+    </div>
+  </header>
+
+  <div class="load-bar-wrap">
+    <label>LOAD BALANCE</label>
+    <div id="load-bar" class="load-bar"></div>
+  </div>
+
+  <main id="cards"></main>
+
+  <p class="hint">Keys: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> toggle circuits · <kbd>M</kbd> mute · <kbd>Space</kbd> stop all · timers keep running even if you close the tab</p>
+
+  <footer class="ticker"><div id="ticker-track" class="ticker-track"></div></footer>
+
+  <div id="toasts"></div>
+  <div id="quote" class="quote"><div class="quote-tag">INCOMING TRANSMISSION</div><p class="quote-text"></p><p class="quote-by"></p></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
